@@ -1,6 +1,6 @@
 # How to produce a plot from the command line 
 
-d-genies graphics are rendered by your WEB browser. One way to produce graphics from the command line is to us a tool automating GUI tests such as Robot Framework.
+d-genies graphics are rendered by your WEB browser. One way to produce graphics from the command line is to us a tool automating GUI tests such as Robot Framework. In this example we will use pre-computed alignment and index files and only render the graphic from the online dgenies server. You can also adapt the scenario file to run the alignment on the server from online or locally stored files. 
 
 ## Install Robot Framework
 
