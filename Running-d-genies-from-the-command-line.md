@@ -39,6 +39,9 @@ Demo
     Input Text  targetidx  http://genoweb.toulouse.inra.fr/~klopp/D-GENIES/HiC_scaffold_10.idx
     Input Text  queryidx  http://genoweb.toulouse.inra.fr/~klopp/D-GENIES/HiC_scaffold_10.idx
     Click Button  submit
+    sleep  5s
+    Set Selenium Implicit Wait  5s
+    Close Browser 
 </pre>
 
 We will name the file example.rfw. You can now launch the process using 
