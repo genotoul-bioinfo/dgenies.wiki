@@ -1,6 +1,6 @@
 # Topics
 
-## Development
+## CI/CD
 
 [How to produce a plot from the command line](https://github.com/genotoul-bioinfo/dgenies/wiki/Running-dgenies-from-the-command-line)
 
