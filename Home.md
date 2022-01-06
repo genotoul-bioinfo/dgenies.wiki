@@ -6,7 +6,7 @@
 
 ## Windows Packaging 
 
-- [Build D-Genies installer for Windows](https://github.com/genotoul-bioinfo/dgenies/wiki/Build-windows-installer)
 - [Compile minimap2 for Windows](https://github.com/genotoul-bioinfo/dgenies/wiki/Compile-minimap2-for-Windows)
+- [Build D-Genies installer for Windows](https://github.com/genotoul-bioinfo/dgenies/wiki/Build-windows-installer)
 
 Installation and packaging Wiki is also available [here](https://forgemia.inra.fr/genotoul-bioinfo/dgenies/wikis/home)
