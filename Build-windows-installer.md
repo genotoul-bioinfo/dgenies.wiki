@@ -1,3 +1,9 @@
+Building a Windows installer of D-Genies is done in two times:
+- First, python part of D-Genies is packaged as a standalone executable with `pyinstaller` (this way, `python` is not needed on targeted systems)
+- Second, `Inno Setup` is used to package D-Genies and manage its installation process.
+
+---
+
 Original author: Floréal Cabanettes (@florealcab)
 
 ## Prepare files
