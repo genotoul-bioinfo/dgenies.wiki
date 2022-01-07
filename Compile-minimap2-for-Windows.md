@@ -1,3 +1,5 @@
+## On Windows itself
+
 Original author: Floréal Cabanettes (@florealcab)
 
 We use MSYS2 to do that.
@@ -39,3 +41,26 @@ Launch:
 Copy `minimap2.exe` file in a folder. Copy in the same folder `msys-2.0.dll` and `msys-z.dll` files from the `usr/bin` folder of the MSYS2 install folder.
 
 That's right! Always keep minimap2.exe in the same folder as the dll files.
+
+## WIP: On Linux (cross compilation)
+
+### Install MinGW
+
+On `arch` linux:
+
+    pacman -S mingw-w64
+    yay -S mingw-w64-zlib
+
+### Get minimap2
+
+Download and extract minimap2 zip file from the repository
+
+### Compilation
+
+In a terminal, go to minimap2 source folder.
+
+Launch:
+
+    make CC=x86_64-w64-mingw32-gcc CXX=x86_64-w64-mingw32-g++
+
+Copy `minimap2.exe` file in a folder
