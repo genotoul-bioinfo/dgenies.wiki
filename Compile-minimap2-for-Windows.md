@@ -1,3 +1,29 @@
+
+## On Linux (cross compilation)
+
+Tested on `manjaro` with `minimap-2.24`.
+
+### Install MinGW
+
+On `arch`-like linux:
+
+    sudo pacman -Su mingw-w64
+    yay -S mingw-w64-zlib
+
+### Get minimap2
+
+Download and extract minimap2 zip file from the repository
+
+### Compilation
+
+In a terminal, go to minimap2 source folder.
+
+Launch:
+
+    make CC=x86_64-w64-mingw32-gcc CXX=x86_64-w64-mingw32-g++ CFLAGS="-g -Wall -O2 -Wc++-compat -static"
+
+Copy `minimap2.exe` file in a folder. It is a static execuable, there is no need to copy dependencies.
+
 ## On Windows itself
 
 Original author: Floréal Cabanettes (@florealcab)
@@ -41,28 +67,3 @@ Launch:
 Copy `minimap2.exe` file in a folder. Copy in the same folder `msys-2.0.dll` and `msys-z.dll` files from the `usr/bin` folder of the MSYS2 install folder.
 
 That's right! Always keep minimap2.exe in the same folder as the dll files.
-
-## On Linux (cross compilation)
-
-Tested on `manjaro` with `minimap-2.24`.
-
-### Install MinGW
-
-On `arch`-like linux:
-
-    sudo pacman -Su mingw-w64
-    yay -S mingw-w64-zlib
-
-### Get minimap2
-
-Download and extract minimap2 zip file from the repository
-
-### Compilation
-
-In a terminal, go to minimap2 source folder.
-
-Launch:
-
-    make CC=x86_64-w64-mingw32-gcc CXX=x86_64-w64-mingw32-g++ CFLAGS="-g -Wall -O2 -Wc++-compat -static"
-
-Copy `minimap2.exe` file in a folder. It is a static execuable, there is no need to copy dependencies.
