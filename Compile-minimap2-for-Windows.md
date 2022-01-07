@@ -42,7 +42,7 @@ Copy `minimap2.exe` file in a folder. Copy in the same folder `msys-2.0.dll` and
 
 That's right! Always keep minimap2.exe in the same folder as the dll files.
 
-## WIP: On Linux (cross compilation)
+## On Linux (cross compilation)
 
 Tested on `manjaro` with `minimap-2.24`.
 
@@ -65,4 +65,4 @@ Launch:
 
     make CC=x86_64-w64-mingw32-gcc CXX=x86_64-w64-mingw32-g++ CFLAGS="-g -Wall -O2 -Wc++-compat -static"
 
-Copy `minimap2.exe` file in a folder.
+Copy `minimap2.exe` file in a folder. It is a static execuable, there is no need to copy dependencies.
