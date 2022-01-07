@@ -22,7 +22,7 @@ Launch:
 
     make CC=x86_64-w64-mingw32-gcc CXX=x86_64-w64-mingw32-g++ CFLAGS="-g -Wall -O2 -Wc++-compat -static"
 
-Copy `minimap2.exe` file in a folder. It is a static execuable, there is no need to copy dependencies.
+Copy `minimap2.exe` file in a folder. It is a static executable, there is no need to copy dependencies.
 
 ## On Windows itself
 
