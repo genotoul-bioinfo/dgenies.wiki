@@ -44,9 +44,11 @@ That's right! Always keep minimap2.exe in the same folder as the dll files.
 
 ## WIP: On Linux (cross compilation)
 
+Tested on `manjaro` with `minimap-2.24`.
+
 ### Install MinGW
 
-On `arch` linux:
+On `arch`-like linux:
 
     pacman -S mingw-w64
     yay -S mingw-w64-zlib
