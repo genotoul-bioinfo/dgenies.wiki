@@ -63,6 +63,6 @@ In a terminal, go to minimap2 source folder.
 
 Launch:
 
-    make CC=x86_64-w64-mingw32-gcc CXX=x86_64-w64-mingw32-g++
+    make CC=x86_64-w64-mingw32-gcc CXX=x86_64-w64-mingw32-g++ CFLAGS="-g -Wall -O2 -Wc++-compat -static"
 
-Copy `minimap2.exe` file in a folder. Also copy in the same folder `/usr/i686-w64-mingw32/bin/libwinpthread-1.dll` and `/usr/i686-w64-mingw32/bin/zlib1.dll`.
+Copy `minimap2.exe` file in a folder.
