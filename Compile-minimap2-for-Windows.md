@@ -50,7 +50,7 @@ Tested on `manjaro` with `minimap-2.24`.
 
 On `arch`-like linux:
 
-    pacman -S mingw-w64
+    sudo pacman -Su mingw-w64
     yay -S mingw-w64-zlib
 
 ### Get minimap2
