@@ -24,6 +24,8 @@ Launch:
 
 Copy `minimap2.exe` file in a folder. It is a static executable, there is no need to copy dependencies.
 
+---
+
 ## On Windows itself
 
 Original author: Floréal Cabanettes (@florealcab)
