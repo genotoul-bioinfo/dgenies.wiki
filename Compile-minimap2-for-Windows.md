@@ -63,4 +63,4 @@ Launch:
 
     make CC=x86_64-w64-mingw32-gcc CXX=x86_64-w64-mingw32-g++
 
-Copy `minimap2.exe` file in a folder
+Copy `minimap2.exe` file in a folder. Also copy in the same folder `/usr/i686-w64-mingw32/bin/libwinpthread-1.dll` and `/usr/i686-w64-mingw32/bin/zlib1.dll`.
