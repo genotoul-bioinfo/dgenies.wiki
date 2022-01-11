@@ -20,4 +20,4 @@ You can launch D-Genies from Start menu, or double-click on the launcher present
 
 ## Stop D-Genies
 
-You can stop D-Genies by typing the CTRL+C keys on the command windows.
+You can stop D-Genies by typing the CTRL+C keys combination on the command window.
