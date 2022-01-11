@@ -10,7 +10,7 @@ All requirements are present inside it, so you don't have to do anything else.
 
 **Note**: The installer is not signed. Microsoft Defender SmartScreen will throw a warning about it. You can still install D-Genies by clicking on "More info" and then "Run anyway".
 
-## Upgrade
+## Upgrade D-Genies
 
 Just install the new version above the old one.
 
