@@ -24,6 +24,10 @@ Launch:
 
 Copy `minimap2.exe` file in a folder. It is a static executable, there is no need to copy dependencies.
 
+### Testing
+
+On Linux systems, `minimap2.exe` can be tested with [`wine`](https://www.winehq.org/) (Minimap2 2.24 was successfully tested with wine-7.0-rc2 - Staging release).
+
 ---
 
 ## On Windows itself
