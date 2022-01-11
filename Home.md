@@ -2,7 +2,7 @@
 
 ## Cookbooks
 
-- [D-Genies for Windows](https://github.com/genotoul-bioinfo/dgenies/wiki/D%E2%80%90Genies-for-Windows)
+- [Use D-Genies on Windows](https://github.com/genotoul-bioinfo/dgenies/wiki/D%E2%80%90Genies-for-Windows)
 
 ## CI/CD
 
