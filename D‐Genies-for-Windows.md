@@ -1,3 +1,5 @@
+D-Genies can be only run in standalone mode on Windows. It is also limited to [Minimap2](https://github.com/lh3/minimap2) aligner
+
 ## System requirements
 
 You need Windows 7 or newer, 64 bits architecture.
