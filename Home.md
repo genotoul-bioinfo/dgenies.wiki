@@ -1,5 +1,9 @@
 # Topics
 
+## Cookbooks
+
+- [D-Genies for Windows](https://github.com/genotoul-bioinfo/dgenies/wiki/D%E2%80%90Genies-for-Windows)
+
 ## CI/CD
 
 [How to produce a plot from the command line](https://github.com/genotoul-bioinfo/dgenies/wiki/Running-dgenies-from-the-command-line)
