@@ -15,56 +15,104 @@ cp -rp src/dgenies/{templates,static,md} win_build/win32/data/dgenies/
 cp -p src/bin/dgenies win_build/win32/dgeniesexe.py
 ```
 
-### Prepare the wine environment 
+### Prepare the wine environment
 
-In this cookbook, we have used wine-staging-7.0-rc2, but most version of wine must be OK.
+In this cookbook, we have used wine-7.0-rc2-staging, but any recent version of wine must be good.
 
 ```{bash}
 cd win_build
-export WINEPREFIX="${PWD}/.wine-pyinstall"
+export WINEPREFIX="${PWD}/wine-pyinstall"
 WINEARCH="win32" winecfg
 ```
 
-We check that Wine is configured as Windows 7 and click OK
+In the window that pop up, we check that wine is configured as Windows 7, our minimal target system, and we click OK
+
+Pyinstaller documentation tells we need to [include the Visual C++ run-time .dlls](https://pyinstaller.readthedocs.io/en/stable/usage.html#windows). Python 3.5+ needs Visual Studio 2015 run-time
+
+```
+env WINEPREFIX="${PWD}/wine-pyinstall" sh winetricks vcrun2015 
+```
 
 #### Install python and required packages
 
 **TODO**:
 
-- automated installation in cli
-- installation as system wide instead of user? - correct paths
-- reboot wine bottle/prefix? (waringin when installing python modules)
+- Floreal guide seems to use 32 bits python -> switch to x84_64?
 - add UPX?
 
 ##### Install python
 
-Starting version 3.9, python is only compatible with Windows 8.1+. Python 3.8 is the last compatible with Windows 7+, our target.
-Moreover, python 3.8.11+ has no windows binary. We get the 3.8.10 for x86 (32 bits). In future, we wil drop Windows 7.
+Starting version 3.9, python is only compatible with Windows 8.1+. Python 3.8 is the last compatible with Windows 7, our target.
+Moreover, python 3.8.11+ has no windows binary. We get the 3.8.10 for x86 (32 bits). In future, we will drop Windows 7.
 
 ```{bash}
 wget https://www.python.org/ftp/python/3.8.10/python-3.8.10.exe
 wget https://www.python.org/ftp/python/3.8.10/python-3.8.10-amd64.exe
 
 chmod +x python-3.8.10.exe
-./python-3.8.10.exe
+```
+For the purpose of [automated and silent installation](https://docs.python.org/3/using/windows.html#installing-without-ui), we create a file called `unattend.xml` with following contents. We put it in the same directory that the python installer.
+
+```{xml}
+<Options>
+    <Option Name="InstallAllUsers" Value="1" />
+    <Option Name="TargetDir" Value="C:\python38" />
+    <Option Name="DefaultAllUsersTargetDir" Value="C:\python38" />
+    <Option Name="DefaultJustForMeTargetDir" Value="C:\python38" />
+    <Option Name="DefaultCustomTargetDir" Value="C:\python38" />
+    <Option Name="AssociateFiles" Value="0" />
+    <Option Name="CompileAll" Value="1" />
+    <Option Name="PrependPath" Value="1" />
+    <Option Name="Shortcuts" Value="0" />
+    <Option Name="Include_doc" Value="0" />
+    <Option Name="Include_debug" Value="0" />
+    <Option Name="Include_dev" Value="1" />
+    <Option Name="Include_exe" Value="1" />
+    <Option Name="Include_launcher" Value="0" />
+    <Option Name="InstallLauncherAllUsers" Value="0" />
+    <Option Name="Include_lib" Value="1" />
+    <Option Name="Include_pip" Value="1" />
+    <Option Name="Include_symbols" Value="0" />
+    <Option Name="Include_tcltk" Value="0" />
+    <Option Name="Include_test" Value="1" />
+    <Option Name="Include_tools" Value="1" />
+    <Option Name="LauncherOnly" Value="0" />
+    <Option Name="SimpleInstall" Value="0" />
+    <Option Name="SimpleInstallDescription">Python for D-Genies installer builder with wine on Linux</Option>
+</Options>
 ```
 
-1. Check Add Python to PATH & Choose customize installation.
-2. Untick documentation & tcl/tk and IDLE option. py launcher can be also removed. click Next
-3. check "Add python to environment variables', untick 'Associate files with Python', create shortcuts for installed applications'. Click Install
+We install then python with following command:
 
+```{bash}
+wine start /unix ./python-3.8.10.exe /quiet /log python-install.log
+
+```
 
 ##### Install dgenies
 
+For pypi release:
+
 ```{bash}
-"${WINE_PREFIX}/drive_c/users/$(whoami)/AppData/Local/Programs/Python/Python38-32/python.exe" -m pip install dgenies
+wine start "C:\python38\python.exe" -m pip install dgenies --log ${PWD}/dgenies-install.log
 ```
+
+For dev release, [build a dist wheel file](../Build-and-publish-to-pypi#building-distribution-archive) (.whl), and then use this command:
+
+```{bash}
+wine start "C:\python38\python.exe" -m pip install </absolute/path/to/dgenies-<version>-py3-none-any.whl> --log ${PWD}/dgenies-install.log
+```
+
+where you replace `</absolute/path/to/dgenies>` with the right path. You can also use the `--force-reinstall` option if needed.
 
 ##### Install pyinstaller
 
+We install pyinstaller (version 4.8 when redacting this guide) this way
+
 ```{bash}
-"${WINE_PREFIX}/drive_c/users/$(whoami)/AppData/Local/Programs/Python/Python38-32/python.exe" -m pip install pyinstaller
+wine start "C:\python38\python.exe" -m pip install pyinstaller --log ${PWD}/pyinstaller-install.log
 ```
+
 #### Install Inno setup
 
 Done with Inno Setup 6.2 
@@ -74,7 +122,7 @@ Done with Inno Setup 6.2
 # We use a stable link here for reproductibility.
 wget https://files.jrsoftware.org/is/6/innosetup-6.2.0.exe -O is.exe
 chmod +x is.exe
-./is.exe
+wine start /unix ./is.exe /SILENT /ALLUSERS /LOG="innosetup.log" /DIR="C:\innosetup"
 ```
 
 ### Build installer
@@ -83,13 +131,13 @@ chmod +x is.exe
 
 ```{bash}
 cd win32
-"${WINE_PREFIX}/drive_c/users/$(whoami)/AppData/Local/Programs/Python/Python38-32/Scripts/pyinstaller.exe" --icon=data/logo.ico --clean dgeniesrun.py
+wine start "C:\python38\Scripts\pyinstaller.exe" --icon=data/logo.ico --clean dgeniesrun.py --log ${PWD}/../dgenies-pyinstaller.log
 ```
 
 #### Run innosetup
 
 ```{bash}
-"${WINE_PREFIX}/drive_c/users/$(whoami)/drive_c/Program\ Files/Inno\ Setup\ 6/ISCC.exe" build_setup.iss
+wine start "C:\innosetup\ISCC.exe" build_setup.iss
 ```
 
 Installer is in `Output` directory and can be copied where you want:
