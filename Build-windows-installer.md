@@ -89,6 +89,13 @@ wine start /unix ./python-3.8.10.exe /quiet /log python-install.log
 
 ```
 
+Press return when finished in order to get the prompt back.
+In my case, I got this log line in terminal when finished.
+
+```
+003c:fixme:ver:GetCurrentPackageId (000000000021FDB0 0000000000000000): stub
+```
+
 ##### Install dgenies
 
 For pypi release:
