@@ -37,7 +37,7 @@ gpg --detach-sign -a dist/dgenies-<version>.tar.gz
 gpg --detach-sign -a dist/dgenies-<version>.whl
 ```
 
-## Upload the distribution archives to pypi
+## Upload the distribution archives to test.pypi
 
 Again, we follow [python packaging guidelines](https://packaging.python.org/en/latest/tutorials/packaging-projects/#uploading-the-distribution-archives)
 
@@ -59,7 +59,15 @@ python3 -m twine upload --repository testpypi \
     dist/dgenies-<version>-py3-none-any.whl.asc
 ```
 
+We then install the package from test repository:
+
+```
+python3 -m pip install --index-url https://test.pypi.org/simple/ --no-deps dgenies
+```
+
 If everything is good, we finally upload the packages to the **pypi repository**.
+
+## Upload the distribution archives to pypi
 
 *Note: Again, pay attention to how to customize your `~/.pypirc` file in order to manage your [authentication (tokens and passwords) on pypi.org](https://pypi.org/help/#apitoken)*
 
