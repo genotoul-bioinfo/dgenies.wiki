@@ -104,7 +104,7 @@ For pypi release:
 wine start "C:\python38\python.exe" -m pip install dgenies --log ${PWD}/dgenies-install.log
 ```
 
-For dev release, [build a dist wheel file](../Build-and-publish-to-pypi#building-distribution-archive) (.whl), and then use this command:
+For dev release, [build a dist wheel file](Build-and-publish-to-pypi#building-distribution-archive) (.whl), and then use this command:
 
 ```{bash}
 wine start "C:\python38\python.exe" -m pip install </absolute/path/to/dgenies-<version>-py3-none-any.whl> --log ${PWD}/dgenies-install.log
