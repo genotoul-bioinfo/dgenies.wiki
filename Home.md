@@ -8,8 +8,9 @@
 
 [How to produce a plot from the command line](https://github.com/genotoul-bioinfo/dgenies/wiki/Running-dgenies-from-the-command-line)
 
-## Windows Packaging 
+## Packaging 
 
+- [Build and publish to pypi]()
 - [Compile minimap2 for Windows](https://github.com/genotoul-bioinfo/dgenies/wiki/Compile-minimap2-for-Windows)
 - [Build D-Genies installer for Windows](https://github.com/genotoul-bioinfo/dgenies/wiki/Build-windows-installer)
 
