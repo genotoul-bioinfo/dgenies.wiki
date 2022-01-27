@@ -3,6 +3,7 @@
 ## Cookbooks
 
 - [Use D-Genies on Windows](https://github.com/genotoul-bioinfo/dgenies/wiki/D%E2%80%90Genies-for-Windows)
+- [Stop D-Genies in webserver mode](https://github.com/genotoul-bioinfo/dgenies/wiki/Stopping-webserver-mode)
 
 ## CI/CD
 
