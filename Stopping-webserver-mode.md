@@ -23,7 +23,7 @@ When everything is right, D-Genies can be stopped with this two actions:
 
 ## Manual stop
 
-When something went wrong, we need sometime to stop a clear manually D-Genies.
+When something went wrong, we need sometime to stop manually D-Genies.
 
 The  *wsgi part* still the same (e.g. `systemctl stop httpd`), but the *local scheduler part* needs some actions.
 
