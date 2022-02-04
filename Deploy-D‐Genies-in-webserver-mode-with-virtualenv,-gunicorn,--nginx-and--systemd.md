@@ -65,7 +65,7 @@ Then, we activate it:
 source /usr/local/venv/dgenies/bin/activate
 # we check which python3 we use
 which python3
-# must return /usr/local/venv/dgenies/bin/ptyhon3
+# must return /usr/local/venv/dgenies/bin/python3
 ```
 
 Finally, we install D-Genies.
@@ -77,7 +77,7 @@ cd gdenies.git
 python3 setup.py install
 ```
 
-You can also install D-Genies from `pip`, but `pip` behaviour as changed over time. Recent `pip` version do not copy some D-Genies files in the right place anymore. If you want to try, you can use the following command:
+You can also install D-Genies from `pip`, but `pip` behaviour has changed over time. Recent `pip` versions do not copy some D-Genies files in the right place anymore. If you want to try, you can use the following command:
 
 ```
 python3 -m pip install dgenies
