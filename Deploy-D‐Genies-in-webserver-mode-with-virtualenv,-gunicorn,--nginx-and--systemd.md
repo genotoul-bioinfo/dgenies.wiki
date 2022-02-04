@@ -167,7 +167,7 @@ server {
     client_max_body_size 4G;
 
     # set the correct host(s) for your site
-    server_name  localhost; 
+    server_name  localhost; # Adjust it
 
     keepalive_timeout 5;
 
@@ -176,6 +176,13 @@ server {
 
     location / {
         # checks for static file, if not found proxy to app
+        try_files $uri @proxy_to_app;
+    }
+
+    location ~* /gallery/*\.(png|svg) {
+        # checks for images file for gallery, if not found proxy to app
+        # Adjust it with D-Genies config path; also set permissions (read + traversal for nginx user)
+        alias /home/dgenies/.dgenies/data/gallery/; 
         try_files $uri @proxy_to_app;
     }
 
