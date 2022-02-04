@@ -87,6 +87,8 @@ python3 -m pip install dgenies
 
 From this step, you can configure D-Genies by editing the `/etc/dgenies/application.properties` file and run it directly with the ` dgenies run -m webserver` command, but it is not the way to serve wsgi application in production mode.
 
+We also recommend to use a MySQL/MariaDB database instead of the SQLite one use by default by D-Genies
+
 **TO DEVELOP**
 
 ## Use `gunicorn` to serve flask application
