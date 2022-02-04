@@ -197,6 +197,11 @@ rm dgenies.wsgi
 ln -s /usr/local/venv/dgenies/lib/python3.6/site-packages/dgenies-1.3.0-py3.6.egg/dgenies/static .
 ```
 
+When everything is configured, we restart `nginx`
+
+```
+systemctl restart nginx
+```
 
 ## D-Genies as a systemd service
 
