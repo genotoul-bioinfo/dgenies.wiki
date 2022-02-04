@@ -91,7 +91,7 @@ From this step, you can configure D-Genies by editing the `/etc/dgenies/applicat
 
 ## Use `gunicorn` to serve flask application
 
-We use `gunicorn` in order to serve D-Genies as wsgi application. We install it this way, in the D-Genies virtualenv:
+We use `gunicorn` in order to serve D-Genies as wsgi application. We install it in the D-Genies virtualenv:
 
 ### Install gunicorn
 
@@ -103,7 +103,7 @@ python3 -m pip install "gunicorn>=20.1"
 D-Genies can be now launched this way:
 
 ```
-/usr/local/venv/dgenies/bin/gunicorn -b 127.0.0.1:8000 'dgenies:launch(debug=True)'
+sudo -u dgenies /usr/local/venv/dgenies/bin/gunicorn -b 127.0.0.1:8000 'dgenies:launch(debug=True)'
 ```
 
 where `-b 127.0.0.1:8000` only allows localhost to connect to D-Genies on the port 8000 (with http protocol). Please use your own ip if you connect from distant computer, or 0.0.0.0 to allow everybody.
@@ -127,7 +127,7 @@ errorlog = "/home/dgenies/logs/gunicorn.error.log"
 Now it is possible to run D-Genies this way.
 
 ```
-/usr/local/venv/dgenies/bin/gunicorn --config=/etc/dgenies/gunicorn.conf.py 'dgenies:launch(debug=True)'
+sudo -u dgenies /usr/local/venv/dgenies/bin/gunicorn --config=/etc/dgenies/gunicorn.conf.py 'dgenies:launch(debug=True)'
 ```
 
 ## Nginx proxy for gunicorn
