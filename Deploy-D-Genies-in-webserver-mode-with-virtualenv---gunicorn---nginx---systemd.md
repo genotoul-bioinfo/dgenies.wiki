@@ -1,8 +1,8 @@
 For this recipe, we will use CentOS 7 as Linux distribution.
 
-## Install D-Genies in a virtualenv
+**Note**: All this recipe commands will be done as `root` user, or prefixed with `sudo`.
 
-**Note**: All this section commands will be done as `root` user, or prefixed with `sudo`.
+## Install D-Genies in a virtualenv
 
 ### Requirements
 
@@ -17,7 +17,23 @@ useradd -m dgenies dgenies
 passwd dgenies
 ```
 
-D-Genies is written for Python 3.5+. It can be installed with the following command:
+By default, CentOS is installed with SELinux activated and in Enforcing state. We disable it in order to avoid interference with D-Genies installation and configuration.
+
+```
+# We deactivate SELinux (need to reboot to be taken in account)
+sed -i 's/^SELINUX=.*/SELINUX=disabled/' /etc/selinux/config 
+# Set SELinux in permissive state now! This way, we don't need to reboot.
+setenforce 0
+```
+
+We also deactivate the firewall for the same reason
+
+```
+systemctl stop firewalld
+systemctl disable firewalld
+``` 
+
+D-Genies is written for Python 3.5+, which can be installed with the following command:
 
 ```
 yum install -y python3 python-3-devel python3-pip
@@ -118,6 +134,71 @@ Now it is possible to run D-Genies this way.
 
 [gunicorn documentation](https://docs.gunicorn.org/en/stable/deploy.html#nginx-configuration)
 
+We create the `/etc/nginx/conf.d/dgenies.conf` file:
+
+```
+upstream app_server {
+    # fail_timeout=0 means we always retry an upstream even if it failed
+    # to return a good HTTP response
+
+    # for UNIX domain socket setups
+    # server unix:/tmp/gunicorn.sock fail_timeout=0;
+
+    # for a TCP configuration
+    server 127.0.0.1:8000 fail_timeout=0;
+}
+
+server {
+    # if no Host match, close the connection to prevent host spoofing
+    listen 80 default_server;
+    return 444;
+}
+
+server {
+    # use 'listen 80 deferred;' for Linux
+    # use 'listen 80 accept_filter=httpready;' for FreeBSD
+    listen       80 deferred;
+    listen       [::]:80 deferred;
+    client_max_body_size 4G;
+
+    # set the correct host(s) for your site
+    server_name  147.100.181.42 localhost; 
+    server_name  dgenies-dev dgenies-dev.miat.inrae.fr;
+
+    keepalive_timeout 5;
+
+    # path for static files
+    root /var/www/dgenies;
+
+    location / {
+        # checks for static file, if not found proxy to app
+        try_files $uri @proxy_to_app;
+    }
+
+    location @proxy_to_app {
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Host $http_host;
+        # we don't want nginx trying to do something clever with
+        # redirects, we set the Host: header above already.
+        proxy_redirect off;
+        proxy_pass http://app_server;
+    }
+}
+```
+
+We also configure dgenies static data.
+
+```
+cd /var/www/dgenies
+# We remove the apache wgsi file installed by D-Genies
+rm dgenies.wsgi
+
+# We create a link to static parts of D-Genies in order to make nginx serve them
+ln -s /usr/local/venv/dgenies/lib/python3.6/site-packages/dgenies-1.3.0-py3.6.egg/dgenies/static .
+```
+
+
 ## D-Genies as a systemd service
 
 [gunicorn documentation](https://docs.gunicorn.org/en/stable/deploy.html#systemd)
@@ -171,3 +252,7 @@ systemctl stop dgenies
 # We can also stop the local scheduler launched by the flask app.
 sudo -u dgenies /usr/local/venv/dgenies/bin/dgenies clear -c
 ```
+
+**TODO**:
+- systemd service for local scheduler
+- systemd timer for cleaning
