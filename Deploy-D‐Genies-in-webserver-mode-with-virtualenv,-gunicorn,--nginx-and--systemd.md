@@ -108,7 +108,10 @@ D-Genies can be now launched this way:
 sudo -u dgenies /usr/local/venv/dgenies/bin/gunicorn -b 127.0.0.1:8000 'dgenies:launch(debug=True)'
 ```
 
-where `-b 127.0.0.1:8000` only allows localhost to connect to D-Genies on the port 8000 (with http protocol). Please use your own ip if you connect from distant computer, or 0.0.0.0 to allow everybody.
+where `-b 127.0.0.1:8000` only allows localhost to connect to D-Genies on the port 8000 (with http protocol).
+Please set your own ip instead if you connect from distant computer, or use 0.0.0.0 to allow everybody.
+
+By connecting on 127.0.0.1:8000 (or the server ip), you will be able to access to D-Genies. 
 
 ### Configure gunicorn
 
