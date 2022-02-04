@@ -121,3 +121,43 @@ Now it is possible to run D-Genies this way.
 ## D-Genies as a systemd service
 
 [gunicorn documentation](https://docs.gunicorn.org/en/stable/deploy.html#systemd)
+
+We create a systemd service file `/etc/systemd/system/dgenies.service` with following contents:
+
+```
+[Unit]
+Description=D-Genies gunicorn daemon
+# Requires=dgenies.socket
+After=network.target remote-fs.target nss-lookup.target
+
+[Service]
+Type=notify
+User=dgenies
+Group=dgenies
+# another option for an even more restricted service is
+# DynamicUser=yes
+# see http://0pointer.net/blog/dynamic-users-with-systemd.html
+RuntimeDirectory=dgenies
+ExecStart=/usr/local/venv/dgenies/bin/gunicorn --config=/etc/dgenies/gunicorn.conf.py 'dgenies:launch()'
+ExecReload=/bin/kill -s HUP $MAINPID
+#ExecStop = /bin/kill -s TERM $MAINPID
+KillMode=mixed
+TimeoutStopSec=5
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+
+```
+
+We reload then the systemctl daemon in order to take in account our service:
+
+```
+systemctl daemon-reload
+```
+
+Now we can start dgenies:
+
+```
+systemctl start dgenies
+```
