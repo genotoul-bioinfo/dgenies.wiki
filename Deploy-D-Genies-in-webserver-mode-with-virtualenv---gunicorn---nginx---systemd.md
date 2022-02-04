@@ -167,6 +167,7 @@ D-Genies can be stopped this way:
 ```
 # We stop the flask application
 systemctl stop dgenies
-# We stop the local scheduler launched by the flask app.
-sudo dgenies /usr/local/venv/dgenies/bin/dgenies clear -c
+
+# We can also stop the local scheduler launched by the flask app.
+sudo -u dgenies /usr/local/venv/dgenies/bin/dgenies clear -c
 ```
