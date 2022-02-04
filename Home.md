@@ -2,9 +2,8 @@
 
 ## Cookbooks
 
-
-- Deploy D-Genies in webserver mode with apache
-- [Deploy D-Genies in webserver mode with virtualenv, gunicorn and nginx](Deploy-D%E2%80%90Genies-in-webserver-mode-with-virtualenv,-gunicorn,--nginx-and--systemd)
+- [Deploy D-Genies in webserver mode with apache](Deploy-D%E2%80%90Genies-in-webserver-mode-with-apache)
+- [Deploy D-Genies in webserver mode with virtualenv, gunicorn and nginx](Deploy-D%E2%80%90Genies-in-webserver-mode-with-virtualenv,-gunicorn,-nginx-and-systemd)
 - [Stop D-Genies in webserver mode](Stopping-webserver-mode)
 - [Populate Gallery](Add-a-job-to-D%E2%80%90Genies-gallery)
 - [Use D-Genies on Windows](D%E2%80%90Genies-for-Windows)
