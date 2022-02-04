@@ -22,7 +22,7 @@ optipng -o7 my_resized_picture.png
 
 ## Register the job into gallery
 
-Next, copy the illustrating picture file into the gallery directory inside the data directory (~/.dgenies/data/gallery as default) Crete the directory if it not exists.
+Next, copy the illustrating picture file into the gallery directory inside the data directory (`~/.dgenies/data/gallery` as default) Crete the directory if it not exists.
 
 
 Finally, register the job into the gallery with the following command:
