@@ -1,6 +1,12 @@
 **Note**: gallery is only available in webserver mode.
 
+## Requirements
+
 First, you must run a job, visualize the result and export the picture in png format.
+
+## Optimize picture
+
+We decide to stick to png format, but others, like jpg, can be used.
 
 Then, use imagemagick to resize the picture to 500x500 pixels
 
@@ -13,6 +19,8 @@ Optionally, you can use tools like `optipng` in order to optimize file size.
 ```
 optipng -o7 my_resized_picture.png
 ```
+
+## Register the job into gallery
 
 Next, copy the illustrating picture file into the gallery directory inside the data directory (~/.dgenies/data/gallery as default) Crete the directory if it not exists.
 
@@ -30,6 +38,8 @@ where:
 - `query_name`: label displayed in the table at the end of the gallery table from the query
 - `target_name`: label displayed in the table at the end of the gallery table from the target
 - `pict_filename`: filename added in the gallery folder (without path)
+
+## Other operations
 
 You can also delete an item from the gallery:
 
