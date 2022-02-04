@@ -258,6 +258,7 @@ Now we can start D-Genies:
 
 ```
 systemctl start dgenies
+systemctl enable dgenies
 ```
 
 D-Genies can be stopped this way:
