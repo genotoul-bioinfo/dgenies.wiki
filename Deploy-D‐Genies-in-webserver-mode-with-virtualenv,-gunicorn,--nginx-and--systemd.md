@@ -162,8 +162,7 @@ server {
     client_max_body_size 4G;
 
     # set the correct host(s) for your site
-    server_name  147.100.181.42 localhost; 
-    server_name  dgenies-dev dgenies-dev.miat.inrae.fr;
+    server_name  localhost; 
 
     keepalive_timeout 5;
 
