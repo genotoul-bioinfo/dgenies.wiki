@@ -156,7 +156,7 @@ We reload then the systemctl daemon in order to take in account our service:
 systemctl daemon-reload
 ```
 
-Now we can start dgenies:
+Now we can start D-Genies:
 
 ```
 systemctl start dgenies
