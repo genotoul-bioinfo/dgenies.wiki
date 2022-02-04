@@ -186,10 +186,11 @@ server {
 }
 ```
 
-We also configure dgenies static data.
+We also configure D-Genies static data.
 
 ```
 cd /var/www/dgenies
+
 # We remove the apache wgsi file installed by D-Genies
 rm dgenies.wsgi
 
