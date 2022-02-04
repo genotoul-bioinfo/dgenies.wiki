@@ -4,6 +4,7 @@
 
 - [Use D-Genies on Windows](https://github.com/genotoul-bioinfo/dgenies/wiki/D%E2%80%90Genies-for-Windows)
 - [Stop D-Genies in webserver mode](https://github.com/genotoul-bioinfo/dgenies/wiki/Stopping-webserver-mode)
+- [Populate Gallery](Add-a-job-to-D%E2%80%90Genies-gallery)
 
 ## CI/CD
 
