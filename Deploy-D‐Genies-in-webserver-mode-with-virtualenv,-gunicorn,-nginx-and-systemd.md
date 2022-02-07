@@ -137,7 +137,15 @@ sudo -u dgenies /usr/local/venv/dgenies/bin/gunicorn --config=/etc/dgenies/gunic
 
 ## Nginx proxy for gunicorn
 
-[gunicorn documentation](https://docs.gunicorn.org/en/stable/deploy.html#nginx-configuration)
+Nginx is available in the epel repository.
+We install it with the following commands:
+
+```
+yum install epel-release
+yum install nginx
+```
+
+We then configure nginx by following [gunicorn guidelines](https://docs.gunicorn.org/en/stable/deploy.html#nginx-configuration)
 
 We create the `/etc/nginx/conf.d/dgenies.conf` file:
 
