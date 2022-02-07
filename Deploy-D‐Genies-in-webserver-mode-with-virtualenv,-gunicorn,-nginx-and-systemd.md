@@ -141,8 +141,11 @@ Nginx is available in the epel repository.
 We install it with the following commands:
 
 ```
-yum install epel-release
-yum install nginx
+# We activate epel repository
+yum install -y epel-release
+
+# We install nginx
+yum install -y nginx
 ```
 
 We then configure nginx by following [gunicorn guidelines](https://docs.gunicorn.org/en/stable/deploy.html#nginx-configuration)
