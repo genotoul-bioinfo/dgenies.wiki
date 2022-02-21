@@ -2,7 +2,7 @@ For this recipe, we will use CentOS 7 as Linux distribution.
 
 **Note**: All this recipe commands will be done as `root` user, or prefixed with `sudo`.
 
-## Install D-Genies in a virtualenv
+## Install D-Genies
 
 ### Requirements
 
