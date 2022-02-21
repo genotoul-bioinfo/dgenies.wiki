@@ -11,7 +11,7 @@ We create then the user `dgenies`:
 
 ```
 # We add the user
-useradd -m dgenies dgenies
+useradd -m dgenies
 
 # We can also set the user password
 passwd dgenies
