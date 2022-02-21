@@ -101,6 +101,8 @@ We create the `/etc/httpd/conf.d/dgenies.conf` file with following content:
 
 where `<url>` is your server address
 
+### Running D-Genies
+
 Now we can start D-Genies:
 
 ```
