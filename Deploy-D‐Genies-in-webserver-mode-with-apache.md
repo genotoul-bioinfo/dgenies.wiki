@@ -108,11 +108,12 @@ systemctl start httpd
 systemctl enable httpd
 ```
 
-# D-Genies can be stopped this way:
+D-Genies can be stopped this way:
 
+```
 # We stop the flask application
 systemctl stop httpd
 
 # We can also stop the local scheduler launched by the flask app.
 sudo -u dgenies dgenies clear -c
-
+```
