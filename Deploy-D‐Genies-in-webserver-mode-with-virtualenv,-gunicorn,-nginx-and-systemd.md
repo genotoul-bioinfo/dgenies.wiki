@@ -36,7 +36,7 @@ systemctl disable firewalld
 D-Genies is written for Python 3.5+, which can be installed with the following command:
 
 ```
-yum install -y python3 python-3-devel python3-pip
+yum install -y python3 python3-devel python3-pip
 ```
 
 D-Genies also needs the following system dependencies.
