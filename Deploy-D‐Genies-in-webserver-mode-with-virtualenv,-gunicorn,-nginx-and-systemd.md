@@ -42,7 +42,7 @@ yum install -y python3 python-3-devel python3-pip
 D-Genies also needs the following system dependencies.
 
 ```
-yum install -y  "@Development tools" time zlib-devel libjpeg-turbo-devel libsq3-devel
+yum install -y  "@Development tools" time zlib-devel libjpeg-turbo-devel libsq3-devel sqlite-devel
 ```
 
 Finally, a good practice it use a virtual environment to install python packages that are not managed by the distribution repository.
