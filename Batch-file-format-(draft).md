@@ -6,13 +6,18 @@ Each job parameter has a `key=value` syntax. Apart first column, order has no im
 ### Align job
 
 ```
-align	tool=<tool_id>	target=<target_url>	query=<query_url>	options=<options_id>
+align	tool=<tool_id>	target=<target_url>	query=<query_url>	options=<options_id1> <options_id2>
 ```
-Mandatory:
-- `tool`
-- `target`
+
+Optional:
+- `query`
+- `options`
+
+For `option` part, `options_id` will be the something like `0-0` for 1st choice of 1st option,  `0-1` for 2nd choice of 1st option, ..., `1-0` for 1nd choice of 2nd option, ... If options are not precised, default ones will be use. In case of checkbox, the option_id can be negate by using this syntax `!options_id`
 
 ### Plot job
+
+Two possible patterns:
 
 ```
 plot	map=<paf_url>	target=<target_url>	query=<query_url>
