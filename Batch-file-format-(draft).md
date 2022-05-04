@@ -13,7 +13,7 @@ Optional:
 - `query`
 - `options`
 
-For `option` part, `options_id` are separate by space. They look like `0-0` for 1st choice of 1st option, `0-1` for 2nd choice of 1st option, ..., `1-0` for 1nd choice of 2nd option, ... If options are not precised, default ones will be use. In case of checkbox, the option_id can be negate by using this syntax `!options_id`
+For `option` part, `options_id` are separate by space. They look like `0-0` for 1st choice of 1st option, `0-1` for 2nd choice of 1st option, ..., `1-0` for 1nd choice of 2nd option, ... If options are not precised, default ones will be use. In case of checkbox, the `option_id`  can be negate by using this syntax `!options_id`
 
 The mapping between `options_id` and its meaning will be displayed on batch page.
 
