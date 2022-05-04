@@ -6,7 +6,7 @@ Each job parameter has a `key=value` syntax. Apart first column, order has no im
 ### Align job
 
 ```
-align	tool=<tool_id>	target=<target_url>	query=<query_url>	options=<options_id1> <options_id2> ...
+align	target=<target_url>	query=<query_url>	tool=<tool_id>	options=<options_id1> <options_id2> ...
 ```
 
 Optional:
