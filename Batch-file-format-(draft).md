@@ -22,7 +22,7 @@ The mapping between `options_id` and its meaning will be displayed on batch page
 Two possible patterns:
 
 ```
-plot	map=<paf_url>	target=<target_url>	query=<query_url>
+plot	align=<paf_url>	target=<target_url>	query=<query_url>
 plot	backup="<backup_url>"
 ```
 
