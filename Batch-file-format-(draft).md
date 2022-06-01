@@ -6,8 +6,12 @@ Each job parameter has a `key=value` syntax. Apart first column, order has no im
 ### Align job
 
 ```
-align target=<target_url> query=<query_url> tool=<tool_id> options=<options_id1>,<options_id2> ...
+type=align target=<target_url> query=<query_url> tool=<tool_id> options=<options_id1>,<options_id2> ...
 ```
+
+Mandatory:
+- `type=align`
+- `target`
 
 Optional:
 - `job_id_prefix`
@@ -23,9 +27,15 @@ The mapping between `options_id` and its meaning will be displayed on batch page
 Two possible patterns:
 
 ```
-plot align=<paf_url> target=<target_url> query=<query_url>
-plot backup="<backup_url>"
+type=plot align=<paf_url> target=<target_url> query=<query_url>
+type=plot backup="<backup_url>"
 ```
+
+Mandatory:
+- `type=plot`
+- exclusive:
+    - `backup`
+    - `align`, `target` and `query`
 
 Optional:
 - `job_id_prefix`
