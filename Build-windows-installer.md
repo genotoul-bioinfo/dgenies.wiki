@@ -89,13 +89,6 @@ wine ./python-3.8.10.exe /quiet /log python-install.log
 
 ```
 
-Press return when finished in order to get the prompt back.
-In my case, I got this log line in terminal when finished.
-
-```
-003c:fixme:ver:GetCurrentPackageId (000000000021FDB0 0000000000000000): stub
-```
-
 ##### Install dgenies
 
 For pypi release:
@@ -107,7 +100,7 @@ wine "C:\python38\python.exe" -m pip install dgenies --prefer-binary --log ${PWD
 For dev release, [build a dist wheel file](Build-and-publish-to-pypi#building-distribution-archive) (.whl), and then use this command:
 
 ```{bash}
-wine start "C:\python38\python.exe" -m pip install </absolute/path/to/dgenies-<version>-py3-none-any.whl> --prefer-binary --log ${PWD}/dgenies-install.log
+wine "C:\python38\python.exe" -m pip install </absolute/path/to/dgenies-<version>-py3-none-any.whl> --prefer-binary --log ${PWD}/dgenies-install.log
 ```
 
 where you replace `</absolute/path/to/dgenies>` with the right path. You can also use the `--force-reinstall` option if needed.
