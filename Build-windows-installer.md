@@ -11,7 +11,7 @@ Building a Windows installer of D-Genies is done in two times:
 ```{bash}
 mkdir win_build
 cp -rp win32 win_build/
-cp -rp src/dgenies/{templates,static,md} win_build/win32/data/dgenies/
+cp -rp src/dgenies/{allowed_extensions.yaml,templates,static,md} win_build/win32/data/dgenies/
 cp -p src/bin/dgenies win_build/win32/dgeniesexe.py
 ```
 
