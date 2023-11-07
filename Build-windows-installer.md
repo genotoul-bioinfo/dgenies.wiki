@@ -85,7 +85,7 @@ For the purpose of [automated and silent installation](https://docs.python.org/3
 We install then python with following command:
 
 ```{bash}
-wine start /unix ./python-3.8.10.exe /quiet /log python-install.log
+wine ./python-3.8.10.exe /quiet /log python-install.log
 
 ```
 
@@ -101,13 +101,13 @@ In my case, I got this log line in terminal when finished.
 For pypi release:
 
 ```{bash}
-wine start "C:\python38\python.exe" -m pip install dgenies --log ${PWD}/dgenies-install.log
+wine "C:\python38\python.exe" -m pip install dgenies --prefer-binary --log ${PWD}/dgenies-install.log
 ```
 
 For dev release, [build a dist wheel file](Build-and-publish-to-pypi#building-distribution-archive) (.whl), and then use this command:
 
 ```{bash}
-wine start "C:\python38\python.exe" -m pip install </absolute/path/to/dgenies-<version>-py3-none-any.whl> --log ${PWD}/dgenies-install.log
+wine start "C:\python38\python.exe" -m pip install </absolute/path/to/dgenies-<version>-py3-none-any.whl> --prefer-binary --log ${PWD}/dgenies-install.log
 ```
 
 where you replace `</absolute/path/to/dgenies>` with the right path. You can also use the `--force-reinstall` option if needed.
@@ -117,7 +117,7 @@ where you replace `</absolute/path/to/dgenies>` with the right path. You can als
 We install pyinstaller (version 4.8 when redacting this guide) this way
 
 ```{bash}
-wine start "C:\python38\python.exe" -m pip install pyinstaller --log ${PWD}/pyinstaller-install.log
+wine "C:\python38\python.exe" -m pip install pyinstaller --log ${PWD}/pyinstaller-install.log
 ```
 
 #### Install Inno setup
@@ -129,7 +129,7 @@ Done with Inno Setup 6.2
 # We use a stable link here for reproductibility.
 wget https://files.jrsoftware.org/is/6/innosetup-6.2.0.exe -O is.exe
 chmod +x is.exe
-wine start /unix ./is.exe /SILENT /ALLUSERS /LOG="innosetup.log" /DIR="C:\innosetup"
+wine ./is.exe /SILENT /ALLUSERS /LOG="innosetup.log" /DIR="C:\innosetup"
 ```
 
 ### Build installer
@@ -138,13 +138,13 @@ wine start /unix ./is.exe /SILENT /ALLUSERS /LOG="innosetup.log" /DIR="C:\innose
 
 ```{bash}
 cd win32
-wine start "C:\python38\Scripts\pyinstaller.exe" --icon=data/logo.ico --clean dgeniesrun.py
+wine "C:\python38\Scripts\pyinstaller.exe" --icon=data/logo.ico --clean dgeniesrun.py
 ```
 
 #### Run innosetup
 
 ```{bash}
-wine start "C:\innosetup\ISCC.exe" build_setup.iss
+wine "C:\innosetup\ISCC.exe" build_setup.iss
 ```
 
 Installer is in `Output` directory and can be copied where you want:
