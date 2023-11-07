@@ -131,7 +131,7 @@ wine ./is.exe /SILENT /ALLUSERS /LOG="innosetup.log" /DIR="C:\innosetup"
 
 ```{bash}
 cd win32
-wine "C:\python38\Scripts\pyinstaller.exe" --icon=data/logo.ico --clean dgeniesrun.py
+wine "C:\python38\Scripts\pyinstaller.exe" --icon=data/logo.ico --add-data=data/dgenies:dgenies --clean dgeniesrun.py
 ```
 
 #### Run innosetup
