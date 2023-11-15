@@ -127,6 +127,7 @@ bind = "127.0.0.1:8000"
 workers = multiprocessing.cpu_count() + 1
 accesslog = "/home/dgenies/logs/gunicorn.access.log"
 errorlog = "/home/dgenies/logs/gunicorn.error.log"
+timeout = 120 # For huge load
 ```
 
 Now it is possible to run D-Genies this way.
