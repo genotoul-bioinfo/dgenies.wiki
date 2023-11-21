@@ -1,7 +1,7 @@
 
 ## On Linux (cross compilation)
 
-Tested on `manjaro` with `minimap-2.24`.
+Tested on `manjaro` with `minimap-2.24` and `debian` with `minimap-2.26`
 
 ### Install MinGW
 
