@@ -10,7 +10,7 @@ On `arch`-like linux:
     sudo pacman -Su mingw-w64
     yay -S mingw-w64-zlib
 
-On `debian-like` linux
+On `debian`-like linux
 
     sudo apt update
     sudo apt install make mingw-w64 libz-mingw-w64-dev
