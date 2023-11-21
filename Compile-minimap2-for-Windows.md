@@ -20,7 +20,7 @@ In a terminal, go to minimap2 source folder.
 
 Launch:
 
-    make CC=x86_64-w64-mingw32-gcc CXX=x86_64-w64-mingw32-g++ CFLAGS="-g -Wall -O2 -Wc++-compat -static"
+    make CC=x86_64-w64-mingw32-gcc CXX=x86_64-w64-mingw32-g++ AR=x86_64-w64-mingw32-ar CFLAGS="-g -Wall -O2 -Wc++-compat -static"
 
 Copy `minimap2.exe` file in a folder. It is a static executable, there is no need to copy dependencies.
 
