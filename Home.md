@@ -8,14 +8,13 @@
 - [Populate Gallery](Add-a-job-to-D%E2%80%90Genies-gallery)
 - [Use D-Genies on Windows](D%E2%80%90Genies-for-Windows)
 
-## CI/CD
+## Dev
 
 - [How to produce a plot from the command line](Running-dgenies-from-the-command-line)
-
-## Packaging 
-
-- [Build and publish to pypi](Build-and-publish-to-pypi)
-- [Compile minimap2 for Windows](Compile-minimap2-for-Windows)
-- [Build D-Genies installer for Windows](Build-windows-installer)
+- [How to test email sending](How-to-test-email-sending%3F)
+- Packaging 
+  - [Build and publish to pypi](Build-and-publish-to-pypi)
+  - [Compile minimap2 for Windows](Compile-minimap2-for-Windows)
+  - [Build D-Genies installer for Windows](Build-windows-installer)
 
 Old installation and packaging Wiki is available [at forgemia](https://forgemia.inra.fr/genotoul-bioinfo/dgenies/wikis/home)
